@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 09:42:03 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/01 12:44:36 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:34:46 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,14 @@
 
 # include "../operations/op_manager.h"
 # include "../push_swap.h"
+
+typedef struct s_chunk
+{
+	int	size;
+	int	start;
+	int	end;
+	int	i;
+}		t_chunk;
 
 void	sort_manager(t_stack *a, t_stack *b, t_op_count *op);
 void	hand_small(t_stack *a, t_stack *b, t_op_count *op);
@@ -33,4 +41,6 @@ int		find_mini_pos(t_stack a);
 void	rra_apply(t_stack *a, t_op_count *op, int pos);
 void	ra_apply(t_stack *a, t_op_count *op, int pos);
 void	simple_sort(t_stack *a, t_stack *b, t_op_count *op);
+
+void	chunk_send(t_both_stacks *s, t_op_count *op, t_chunk *ck);
 #endif

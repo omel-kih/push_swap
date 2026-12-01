@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:16:39 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/01 13:35:37 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/01 18:50:23 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,27 +22,43 @@ int	ft_sqrt(int x)
 	return (i);
 }
 
-int	chunk_manager(t_stack *a, t_stack *b, t_op_count *op)
+void	chunk_manager(t_both_stacks *s, t_op_count *op)
 {
-	int	start;
-	int	chunk_size;
-	int	i;
-	int end;
+	int		j;
+	t_chunk	ck;
 
-	i = 0;
-	start = 0;
-	chunk_size = ft_sqrt(a->size);
-	end = chunk_size - 1;
-	while (1)
+	ck.i = 0;
+	ck.start = 0;
+	ck.size = ft_sqrt(s->a.size);
+	ck.end = ck.size;
+	j = s->a.size;
+	while (ck.i < j)
 	{
-		if (a->data[p_offset(*a, i)] >= start && a->data[p_offset(*a, i)] <= end)
+		chunk_send(s, op, &ck);
+		ck.start = ck.end;
+		ck.end += ck.size - 1;
+	}
+}
+
+void	chunk_send(t_both_stacks *s, t_op_count *op, t_chunk *ck)
+{
+	int	j;
+
+	while (ck->i < ck->end - 1)
+	{
+		j = p_offset(s->a, ck->i);
+		if (s->a.data[j] >= ck->start && s->a.data[j] < ck->end)
 		{
-			if (i >= end / 2)
-				pb(a, b, op);
-			else 
+			if (s->a.data[j] >= (ck->end - ck->start) / 2 + ck->start)
+				pb(&s->a, &s->b, op);
+			else
 			{
-				
+				pb(&s->a, &s->b, op);
+				rb(&s->b, op);
 			}
+			ck->i++;
 		}
+		else
+			ra(&s->a, op);
 	}
 }
