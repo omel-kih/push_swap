@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 09:42:03 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/01 18:34:46 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:32:03 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ typedef struct s_chunk
 	int	i;
 }		t_chunk;
 
-void	sort_manager(t_stack *a, t_stack *b, t_op_count *op);
+void	sort_manager(t_both_stacks *s, t_op_count *op, t_options ops);
 void	hand_small(t_stack *a, t_stack *b, t_op_count *op);
 int		to_rank(t_stack *a);
 
@@ -42,5 +42,14 @@ void	rra_apply(t_stack *a, t_op_count *op, int pos);
 void	ra_apply(t_stack *a, t_op_count *op, int pos);
 void	simple_sort(t_stack *a, t_stack *b, t_op_count *op);
 
+void	chunk_manager(t_both_stacks *s, t_op_count *op);
 void	chunk_send(t_both_stacks *s, t_op_count *op, t_chunk *ck);
+void	rott_a(t_stack *a, t_op_count *op, t_chunk *ck);
+void	chunk_to_b(t_both_stacks *s, t_op_count *op, t_chunk *ck);
+int		find_closest_rank(t_stack a, t_chunk ck);
+int		ft_sqrt(int x);
+void	rrb_apply(t_stack *b, t_op_count *op, int pos);
+void	rb_apply(t_stack *b, t_op_count *op, int pos);
+int		find_max(t_stack b);
+void	b_rott(t_both_stacks *s, t_op_count *op);
 #endif

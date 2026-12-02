@@ -6,20 +6,64 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:16:39 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/01 18:50:23 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:08:38 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sorting.h"
 
-int	ft_sqrt(int x)
+void	rrb_apply(t_stack *b, t_op_count *op, int pos)
+{
+	while (pos < b->size)
+	{
+		rrb(b, op);
+		pos++;
+	}
+}
+
+void	rb_apply(t_stack *b, t_op_count *op, int pos)
+{
+	while (pos > 0)
+	{
+		rb(b, op);
+		pos--;
+	}
+}
+
+int	find_max(t_stack b)
 {
 	int	i;
+	int	max;
+	int	pos;
 
 	i = 0;
-	while (i * i < x && i <= 46340)
+	pos = i;
+	max = b.data[p_offset(b, i)];
+	while (i < b.size)
+	{
+		if (max < b.data[p_offset(b, i)])
+		{
+			max = b.data[p_offset(b, i)];
+			pos = i;
+		}
 		i++;
-	return (i);
+	}
+	return (pos);
+}
+
+void	b_rott(t_both_stacks *s, t_op_count *op)
+{
+	int	max;
+
+	while (s->b.size)
+	{
+		max = find_max(s->b);
+		if (s->b.size - max < max)
+			rrb_apply(&s->b, op, max);
+		else
+			rb_apply(&s->b, op, max);
+		pa(&s->a, &s->b, op);
+	}
 }
 
 void	chunk_manager(t_both_stacks *s, t_op_count *op)
@@ -29,36 +73,16 @@ void	chunk_manager(t_both_stacks *s, t_op_count *op)
 
 	ck.i = 0;
 	ck.start = 0;
-	ck.size = ft_sqrt(s->a.size);
+	ck.size = ft_sqrt(s->a.size) * 3;
 	ck.end = ck.size;
 	j = s->a.size;
 	while (ck.i < j)
 	{
 		chunk_send(s, op, &ck);
 		ck.start = ck.end;
-		ck.end += ck.size - 1;
+		ck.end += ck.size;
+		if (ck.end > j)
+			ck.end = j;
 	}
-}
-
-void	chunk_send(t_both_stacks *s, t_op_count *op, t_chunk *ck)
-{
-	int	j;
-
-	while (ck->i < ck->end - 1)
-	{
-		j = p_offset(s->a, ck->i);
-		if (s->a.data[j] >= ck->start && s->a.data[j] < ck->end)
-		{
-			if (s->a.data[j] >= (ck->end - ck->start) / 2 + ck->start)
-				pb(&s->a, &s->b, op);
-			else
-			{
-				pb(&s->a, &s->b, op);
-				rb(&s->b, op);
-			}
-			ck->i++;
-		}
-		else
-			ra(&s->a, op);
-	}
+	b_rott(s, op);
 }

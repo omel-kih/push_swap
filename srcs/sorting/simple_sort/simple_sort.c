@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:10:06 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/11/27 18:51:09 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:23:39 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	simple_sort(t_stack *a, t_stack *b, t_op_count *op)
 		min_pos = find_mini_pos(*a);
 		if (a->size - min_pos < min_pos)
 			rra_apply(a, op, min_pos);
-		else 
+		else
 			ra_apply(a, op, min_pos);
 		pb(a, b, op);
 	}
