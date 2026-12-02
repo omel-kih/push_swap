@@ -6,43 +6,83 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:16:39 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/01 13:35:37 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:08:38 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sorting.h"
 
-int	ft_sqrt(int x)
+void	rrb_apply(t_stack *b, t_op_count *op, int pos)
 {
-	int	i;
-
-	i = 0;
-	while (i * i < x && i <= 46340)
-		i++;
-	return (i);
+	while (pos < b->size)
+	{
+		rrb(b, op);
+		pos++;
+	}
 }
 
-int	chunk_manager(t_stack *a, t_stack *b, t_op_count *op)
+void	rb_apply(t_stack *b, t_op_count *op, int pos)
 {
-	int	start;
-	int	chunk_size;
+	while (pos > 0)
+	{
+		rb(b, op);
+		pos--;
+	}
+}
+
+int	find_max(t_stack b)
+{
 	int	i;
-	int end;
+	int	max;
+	int	pos;
 
 	i = 0;
-	start = 0;
-	chunk_size = ft_sqrt(a->size);
-	end = chunk_size - 1;
-	while (1)
+	pos = i;
+	max = b.data[p_offset(b, i)];
+	while (i < b.size)
 	{
-		if (a->data[p_offset(*a, i)] >= start && a->data[p_offset(*a, i)] <= end)
+		if (max < b.data[p_offset(b, i)])
 		{
-			if (i >= end / 2)
-				pb(a, b, op);
-			else 
-			{
-				
-			}
+			max = b.data[p_offset(b, i)];
+			pos = i;
 		}
+		i++;
 	}
+	return (pos);
+}
+
+void	b_rott(t_both_stacks *s, t_op_count *op)
+{
+	int	max;
+
+	while (s->b.size)
+	{
+		max = find_max(s->b);
+		if (s->b.size - max < max)
+			rrb_apply(&s->b, op, max);
+		else
+			rb_apply(&s->b, op, max);
+		pa(&s->a, &s->b, op);
+	}
+}
+
+void	chunk_manager(t_both_stacks *s, t_op_count *op)
+{
+	int		j;
+	t_chunk	ck;
+
+	ck.i = 0;
+	ck.start = 0;
+	ck.size = ft_sqrt(s->a.size) * 3;
+	ck.end = ck.size;
+	j = s->a.size;
+	while (ck.i < j)
+	{
+		chunk_send(s, op, &ck);
+		ck.start = ck.end;
+		ck.end += ck.size;
+		if (ck.end > j)
+			ck.end = j;
+	}
+	b_rott(s, op);
 }

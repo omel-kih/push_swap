@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:01:30 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/01 12:40:59 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:31:46 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	manager(char **argv, t_options *options, t_both_stacks *stacks,
 	init_stacks(stacks);
 	if (parsing_res(argv, options, stacks) == -1)
 		return (error_upt());
-	sort_manager(&stacks->a, &stacks->b, op);
+	sort_manager(stacks, op, *options);
 	prinf(stacks->a);
 	if (stacks->a.data)
 	{
