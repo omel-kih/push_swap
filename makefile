@@ -31,6 +31,8 @@ SORTING = srcs/sorting/mini_sort/sort_four_five.c \
           srcs/sorting/simple_sort/simple_units.c \
           srcs/sorting/medium_sort/chunk_sort.c \
           srcs/sorting/medium_sort/chunk_units.c \
+          srcs/sorting/complex_sort/radix_units.c \
+          srcs/sorting/complex_sort/radix_sort.c \
           srcs/sorting/sort_manager.c 
 
 MANAGER = srcs/manager.c \
