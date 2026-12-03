@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:47:46 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/02 14:30:47 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/03 20:46:05 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,4 +78,6 @@ void	sort_manager(t_both_stacks *s, t_op_count *op, t_options ops)
 		simple_sort(&s->a, &s->b, op);
 	else if (ops.strategy == 2)
 		chunk_manager(s, op);
+	else if (ops.strategy == 3)
+		radix_sort(&s->a, &s->b, op);
 }

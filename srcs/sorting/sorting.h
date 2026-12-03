@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 09:42:03 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/02 14:32:03 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/03 20:11:36 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,4 +52,7 @@ void	rrb_apply(t_stack *b, t_op_count *op, int pos);
 void	rb_apply(t_stack *b, t_op_count *op, int pos);
 int		find_max(t_stack b);
 void	b_rott(t_both_stacks *s, t_op_count *op);
+
+void	radix_sort(t_stack *a, t_stack *b, t_op_count *op);
+int		bits_count(int n);
 #endif
