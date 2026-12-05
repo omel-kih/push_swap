@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:29:55 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/11/27 15:48:50 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:00:07 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ typedef struct s_stack
 	int		head;
 	int		size;
 	int		capacity;
+	int		state;
 }			t_stack;
 
 typedef struct bth_stacks
@@ -64,4 +65,5 @@ void		init_stacks(t_both_stacks *stacks);
 int			error_upt(void);
 int			manager(char **argv, t_options *options, t_both_stacks *stacks,
 				t_op_count *op);
+double		calculate_disorder(int *numbers, int size);
 #endif

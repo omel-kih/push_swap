@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:47:46 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/03 20:46:05 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:20:59 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ void	hand_small(t_stack *a, t_stack *b, t_op_count *op)
 	}
 }
 
-void	sort_manager(t_both_stacks *s, t_op_count *op, t_options ops)
+void	sort_manager(t_both_stacks *s, t_op_count *op, t_options opt)
 {
 	if (is_sorted(s->a) == 1)
 		return ;
@@ -74,10 +74,12 @@ void	sort_manager(t_both_stacks *s, t_op_count *op, t_options ops)
 		return ;
 	if (s->a.size >= 2 && s->a.size <= 5)
 		hand_small(&s->a, &s->b, op);
-	else if (ops.strategy == 1)
+	else if (opt.strategy == 1)
 		simple_sort(&s->a, &s->b, op);
-	else if (ops.strategy == 2)
+	else if (opt.strategy == 2)
 		chunk_manager(s, op);
-	else if (ops.strategy == 3)
-		radix_sort(&s->a, &s->b, op);
+	else if (opt.strategy == 3)
+		radix_sort(s, op);
+	if (opt.benchmark == 1)
+		print_op_countmark(op, &opt, &s->a);
 }

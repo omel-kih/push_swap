@@ -14,7 +14,8 @@ INCLUDES = -Isrcs \
            -Isrcs/parsing \
            -Isrcs/sorting \
            -Ilibft \
-           -Ift_printf0
+           -Ift_printf \
+           -Ibench
 
 OPERATIONS = srcs/operations/op_pushswap.c \
              srcs/operations/op_rev_rotate.c \
@@ -33,12 +34,16 @@ SORTING = srcs/sorting/mini_sort/sort_four_five.c \
           srcs/sorting/medium_sort/chunk_units.c \
           srcs/sorting/complex_sort/radix_units.c \
           srcs/sorting/complex_sort/radix_sort.c \
+          srcs/calculate_disorder.c \
           srcs/sorting/sort_manager.c 
+
+BENCH = srcs/bench/bench_units.c \
+        srcs/bench/print_benchmark.c
 
 MANAGER = srcs/manager.c \
           main.c
 
-SRCS = $(OPERATIONS) $(PARSING) $(SORTING) $(MANAGER)
+SRCS = $(OPERATIONS) $(PARSING) $(SORTING) $(MANAGER) $(BENCH)
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
