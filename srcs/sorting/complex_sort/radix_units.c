@@ -6,21 +6,24 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 19:48:12 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/04 13:54:07 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/05 09:26:31 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "sorting.h"
 
-void	rest_send_a(t_both_stacks *s, t_op_count *op, int *bit)
+void	rest_send_a(t_both_stacks *s, t_op_count *op, int bit)
 {
 	int	i;
-	int sz = s->a.size;
+	int	sz;
+	int	rank;
 
 	i = 0;
+	sz = s->a.size;
 	while (i < sz)
 	{
-		if ((s->a.data[p_offset(s->a, 0)] >> *bit) & 1)
+		rank = s->a.data[p_offset(s->a, 0)];
+		if ((rank >> bit) & 1)
 			ra(&s->a, op);
 		else
 			pb(&s->a, &s->b, op);
@@ -28,17 +31,18 @@ void	rest_send_a(t_both_stacks *s, t_op_count *op, int *bit)
 	}
 }
 
-void	rest_send_b(t_both_stacks *s, t_op_count *op, int *bit)
+void	rest_send_b(t_both_stacks *s, t_op_count *op, int next_bit)
 {
 	int	i;
-	int	b;
-	int sz = s->b.size;
+	int	sz;
+	int	rank;
 
-	b = (*bit) + 1;
 	i = 0;
+	sz = s->b.size;
 	while (i < sz)
 	{
-		if ((s->a.data[p_offset(s->a, 0)] >> b) & 1)
+		rank = s->b.data[p_offset(s->b, 0)];
+		if (((rank >> next_bit) & 1) == 0)
 			rb(&s->b, op);
 		else
 			pa(&s->a, &s->b, op);
@@ -50,10 +54,8 @@ int	bits_count(int n)
 {
 	int	count;
 
-	if (n <= 1)
-		return ;
 	count = 0;
-	while (n)
+	while (n > 0)
 	{
 		count++;
 		n = n >> 1;

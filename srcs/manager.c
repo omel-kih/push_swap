@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:01:30 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/02 14:31:46 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:25:51 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,12 @@ void	init_stacks(t_both_stacks *stacks)
 	stacks->a.head = 0;
 	stacks->a.size = 0;
 	stacks->a.capacity = 0;
+	stacks->a.state = 1;
 	stacks->b.data = NULL;
 	stacks->b.head = 0;
 	stacks->b.size = 0;
 	stacks->b.capacity = 0;
+	stacks->b.state = 1;
 }
 
 int	error_upt(void)

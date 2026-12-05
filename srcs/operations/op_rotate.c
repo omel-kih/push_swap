@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 09:37:22 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/11/25 13:59:00 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/05 16:14:59 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@ int	ra(t_stack *a, t_op_count *op)
 {
 	if (stack_ra(a) == 0)
 		return (0);
-	ft_printf("ra\n");
+	if (a->state == 1)
+		ft_printf("ra\n");
 	op->ra++;
 	return (1);
 }
@@ -25,7 +26,8 @@ int	rb(t_stack *b, t_op_count *op)
 {
 	if (stack_ra(b) == 0)
 		return (0);
-	ft_printf("rb\n");
+	if (b->state == 1)
+		ft_printf("rb\n");
 	op->rb++;
 	return (1);
 }
@@ -36,7 +38,8 @@ int	rr(t_stack *a, t_stack *b, t_op_count *op)
 		return (0);
 	if (stack_ra(b) == 0)
 		return (0);
-	ft_printf("rr\n");
+	if (a->state == 1 && b->state == 1)
+		ft_printf("rr\n");
 	op->rr++;
 	return (1);
 }
