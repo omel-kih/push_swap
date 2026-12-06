@@ -1,9 +1,19 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: motolbix <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 15:51:52 by motolbix          #+#    #+#             */
+/*   Updated: 2026/12/06 15:52:12 by motolbix         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "checker.h"
 #include "parsing.h"
 #include "get_next_line.h"
 #include "libft.h"
-
 
 int	error_exit(t_both_stacks *stacks)
 {
@@ -12,6 +22,7 @@ int	error_exit(t_both_stacks *stacks)
 	free(stacks->b.data);
 	return (1);
 }
+
 int	main(int ac, char **av)
 {
 	t_both_stacks	stacks;
