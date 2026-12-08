@@ -1,41 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   calculate_disorder.c                               :+:      :+:    :+:   */
+/*   parsing.h                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 14:51:23 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/05 16:23:48 by omel-kih         ###   ########.fr       */
+/*   Created: 2026/12/07 10:08:45 by omel-kih          #+#    #+#             */
+/*   Updated: 2026/12/07 10:08:47 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "test.h"
+#ifndef PARSING_H
+# define PARSING_H
 
-double	calculate_disorder(int *numbers, int size)
-{
-	int	i;
-	int	j;
-	int	mis;
-	int	total_pairs;
+# include "checker.h"
+# include <limits.h>
 
-	i = 0;
-	j = 0;
-	mis = 0;
-	total_pairs = 0;
-	if (size < 2)
-		return (0);
-	while (i < size)
-	{
-		j = i + 1;
-		while (j < size)
-		{
-			if (numbers[j] < numbers[i])
-				mis += 1;
-			j++;
-		}
-		i++;
-	}
-	total_pairs = ((size * size) - (size * 1)) / 2;
-	return ((double)mis / total_pairs);
-}
+int	numbers_check(char **argv, int i, t_stack *stack_a);
+int	counter(char **argv, int i);
+int	numbers_manager(char **argv, int i, t_stack *stack_a);
+int	costum_atoi(char *str, int i, t_stack *stack_a);
+int	dup_check(int nb, t_stack *stack_a, int index);
+
+#endif

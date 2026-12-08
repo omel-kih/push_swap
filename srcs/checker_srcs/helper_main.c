@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   helper_main.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: motolbix <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 15:51:40 by motolbix          #+#    #+#             */
-/*   Updated: 2026/12/06 15:51:41 by motolbix         ###   ########.fr       */
+/*   Created: 2026/12/07 10:08:16 by omel-kih          #+#    #+#             */
+/*   Updated: 2026/12/08 15:46:06 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
-#include "parsing.h"
 #include "get_next_line.h"
 #include "libft.h"
+#include "parsing.h"
 
 int	is_sorted(t_stack *a)
 {
@@ -33,14 +33,17 @@ int	is_sorted(t_stack *a)
 	return (1);
 }
 
-void	remove_newline(char *line)
+int	remove_newline(char *line)
 {
 	int	i;
 
 	i = 0;
 	while (line[i] && line[i] != '\n')
 		i++;
+	if (line[i] != '\n')
+		return (0);
 	line[i] = '\0';
+	return (1);
 }
 
 void	initi_stacks(t_both_stacks *stacks)
@@ -49,10 +52,12 @@ void	initi_stacks(t_both_stacks *stacks)
 	stacks->a.head = 0;
 	stacks->a.size = 0;
 	stacks->a.capacity = 0;
+	stacks->a.state = 0;
 	stacks->b.data = NULL;
 	stacks->b.head = 0;
 	stacks->b.size = 0;
 	stacks->b.capacity = 0;
+	stacks->b.state = 0;
 }
 
 int	init_checker(char **av, t_both_stacks *stacks)
@@ -69,18 +74,19 @@ int	init_checker(char **av, t_both_stacks *stacks)
 int	read_operations(t_both_stacks *stacks)
 {
 	char	*line;
+	int		valid;
 
+	valid = 1;
 	line = get_next_line(0);
 	while (line)
 	{
-		remove_newline(line);
-		if (!execute_operation(line, stacks))
+		if (valid)
 		{
-			free(line);
-			return (0);
+			if (!remove_newline(line) || !execute_operation(line, stacks))
+				valid = 0;
 		}
 		free(line);
 		line = get_next_line(0);
 	}
-	return (1);
+	return (valid);
 }

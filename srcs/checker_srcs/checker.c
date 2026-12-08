@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   checker.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: motolbix <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 15:51:07 by motolbix          #+#    #+#             */
-/*   Updated: 2026/12/06 15:51:28 by motolbix         ###   ########.fr       */
+/*   Created: 2026/12/07 10:08:36 by omel-kih          #+#    #+#             */
+/*   Updated: 2026/12/08 15:48:50 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	execute_push_b(char *line, t_both_stacks *stacks)
 	if (ft_strncmp(line, "pb", 3) == 0)
 	{
 		if (stacks->a.size > 0)
-			push_top(&stacks->b, pop_top(&stacks->a));
+			pb(&stacks->a, &stacks->b);
 		return (1);
 	}
 	return (0);
@@ -27,18 +27,18 @@ int	execute_push_b(char *line, t_both_stacks *stacks)
 int	execute_swap_push(char *line, t_both_stacks *stacks)
 {
 	if (ft_strncmp(line, "sa", 3) == 0)
-		swap_top(&stacks->a);
+		sa(&stacks->a);
 	else if (ft_strncmp(line, "sb", 3) == 0)
-		swap_top(&stacks->b);
+		sb(&stacks->b);
 	else if (ft_strncmp(line, "ss", 3) == 0)
 	{
-		swap_top(&stacks->a);
-		swap_top(&stacks->b);
+		sa(&stacks->a);
+		sb(&stacks->b);
 	}
 	else if (ft_strncmp(line, "pa", 3) == 0)
 	{
 		if (stacks->b.size > 0)
-			push_top(&stacks->a, pop_top(&stacks->b));
+			pa(&stacks->a, &stacks->b);
 	}
 	else
 		return (0);
@@ -48,13 +48,13 @@ int	execute_swap_push(char *line, t_both_stacks *stacks)
 int	execute_rotate(char *line, t_both_stacks *stacks)
 {
 	if (ft_strncmp(line, "ra", 3) == 0)
-		stack_ra(&stacks->a);
+		ra(&stacks->a);
 	else if (ft_strncmp(line, "rb", 3) == 0)
-		stack_ra(&stacks->b);
+		rb(&stacks->b);
 	else if (ft_strncmp(line, "rr", 3) == 0)
 	{
-		stack_ra(&stacks->a);
-		stack_ra(&stacks->b);
+		ra(&stacks->a);
+		rb(&stacks->b);
 	}
 	else
 		return (0);
@@ -64,13 +64,13 @@ int	execute_rotate(char *line, t_both_stacks *stacks)
 int	execute_reverse_rotate(char *line, t_both_stacks *stacks)
 {
 	if (ft_strncmp(line, "rra", 4) == 0)
-		stack_rr(&stacks->a);
+		rra(&stacks->a);
 	else if (ft_strncmp(line, "rrb", 4) == 0)
-		stack_rr(&stacks->b);
+		rrb(&stacks->b);
 	else if (ft_strncmp(line, "rrr", 4) == 0)
 	{
-		stack_rr(&stacks->a);
-		stack_rr(&stacks->b);
+		rra(&stacks->a);
+		rrb(&stacks->b);
 	}
 	else
 		return (0);

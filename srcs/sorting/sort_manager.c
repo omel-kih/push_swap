@@ -6,10 +6,11 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:47:46 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/05 16:20:59 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/07 11:08:24 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../bench/bench.h"
 #include "sorting.h"
 
 int	to_rank(t_stack *a)
@@ -68,18 +69,19 @@ void	hand_small(t_stack *a, t_stack *b, t_op_count *op)
 
 void	sort_manager(t_both_stacks *s, t_op_count *op, t_options opt)
 {
-	if (is_sorted(s->a) == 1)
-		return ;
 	if (to_rank(&s->a) == -1)
 		return ;
-	if (s->a.size >= 2 && s->a.size <= 5)
-		hand_small(&s->a, &s->b, op);
-	else if (opt.strategy == 1)
-		simple_sort(&s->a, &s->b, op);
-	else if (opt.strategy == 2)
-		chunk_manager(s, op);
-	else if (opt.strategy == 3)
-		radix_sort(s, op);
+	if (is_sorted(s->a) != 1)
+	{
+		if (s->a.size >= 2 && s->a.size <= 5)
+			hand_small(&s->a, &s->b, op);
+		else if (opt.strategy == 1)
+			simple_sort(&s->a, &s->b, op);
+		else if (opt.strategy == 2)
+			chunk_manager(s, op);
+		else if (opt.strategy == 3)
+			radix_sort(s, op);
+	}
 	if (opt.benchmark == 1)
-		print_op_countmark(op, &opt, &s->a);
+		print_op_countmark(op, &opt);
 }

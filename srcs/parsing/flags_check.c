@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 12:05:00 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/11/21 13:29:12 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/08 20:13:14 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int	flags_set(char **argv, t_options *options)
 	i = 1;
 	options->benchmark = 0;
 	options->strategy = 0;
+	options->adaptive = 0;
 	while (argv[i] && ft_strncmp(argv[i], "--", 2) == 0)
 	{
 		re = -1;

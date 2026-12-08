@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   numbers_check.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: motolbix <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/20 11:37:16 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/02 14:56:18 by motolbix         ###   ########.fr       */
+/*   Created: 2026/12/07 10:08:51 by omel-kih          #+#    #+#             */
+/*   Updated: 2026/12/08 15:43:40 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,20 +15,20 @@
 int	numbers_check(char **argv, int i, t_stack *stack_a)
 {
 	int	s;
-	int f;
+	int	f;
 
 	if (!argv[i])
 		return (0);
 	f = i;
 	while (argv[f])
-    {
-        if (!argv[f][0])
-            return (-1);
-        f++;
-    }
+	{
+		if (!argv[f][0])
+			return (-1);
+		f++;
+	}
 	s = counter(argv, i);
 	if (s == 0)
-    	return (-1);
+		return (-1);
 	stack_a->data = malloc(sizeof(int) * s);
 	if (!stack_a->data)
 		return (-1);

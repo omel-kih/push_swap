@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 12:15:03 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/11/29 12:56:43 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/08 19:13:36 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,5 +20,5 @@ int	main(int argc, char **argv)
 
 	if (argc == 1)
 		return (0);
-	manager(argv, &options, &stacks, &op);
+	return (manager(argv, &options, &stacks, &op));
 }

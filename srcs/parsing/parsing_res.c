@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 18:55:53 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/05 16:42:25 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:43:09 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,31 +24,32 @@ int	clean_all(t_stack *stack)
 	return (-1);
 }
 
-int	dis_set(t_stack a)
+int	dis_set(double dis)
 {
-	int	dis;
-
-	dis = calculate_disorder(a.data, a.size);
 	if (dis < 0.2)
 		return (1);
-	if (dis >= 0.2 && dis < 0.5)
+	else if (dis >= 0.2 && dis < 0.5)
 		return (2);
-	if (dis >= 0.5)
+	else
 		return (3);
-	return (1);
 }
 
-int	parsing_res(char **argv, t_options *options, t_both_stacks *s)
+int	parsing_res(char **argv, t_options *options, t_both_stacks *s,
+		t_op_count *op)
 {
 	int	i;
 
 	i = flags_set(argv, options);
 	if (i == -1)
 		return (-1);
-	if (options->strategy == 0 || options->strategy == 4)
-		options->strategy = dis_set(s->a);
 	if (numbers_check(argv, i, &s->a) == -1)
 		return (clean_all(&s->a));
+	calculate_disorder(s->a.data, s->a.size, op);
+	if (options->strategy == 0 || options->strategy == 4)
+	{
+		options->strategy = dis_set(op->dis);
+		options->adaptive = 1;
+	}
 	s->b.data = malloc(sizeof(int) * s->a.capacity);
 	if (!s->b.data)
 		return (clean_all(&s->a));

@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: motolbix <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/06 15:51:52 by motolbix          #+#    #+#             */
-/*   Updated: 2026/12/06 15:52:12 by motolbix         ###   ########.fr       */
+/*   Created: 2026/12/07 10:08:03 by omel-kih          #+#    #+#             */
+/*   Updated: 2026/12/07 10:08:20 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
-#include "parsing.h"
 #include "get_next_line.h"
 #include "libft.h"
+#include "parsing.h"
 
 int	error_exit(t_both_stacks *stacks)
 {

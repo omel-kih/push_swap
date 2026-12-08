@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 09:42:03 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/05 16:20:34 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/06 12:44:35 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,5 @@ void	radix_sort(t_both_stacks *s, t_op_count *op);
 void	rest_send_a(t_both_stacks *s, t_op_count *op, int bit);
 void	rest_send_b(t_both_stacks *s, t_op_count *op, int next_bit);
 int		bits_count(int n);
-void	print_op_countmark(t_op_count *op, t_options *opt, t_stack *a);
+void	print_op_countmark(t_op_count *op, t_options *opt);
 #endif

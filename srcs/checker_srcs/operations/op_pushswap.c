@@ -1,22 +1,45 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   test.h                                             :+:      :+:    :+:   */
+/*   op_pushswap.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/26 15:03:08 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/05 16:23:37 by omel-kih         ###   ########.fr       */
+/*   Created: 2026/11/21 18:55:08 by omel-kih          #+#    #+#             */
+/*   Updated: 2026/12/07 09:48:59 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef TEST_H
-# define TEST_H
+#include "checker.h"
 
-# include "bench/bench.h"
-# include "operations/op_manager.h"
-# include "parsing/parsing.h"
-# include "push_swap.h"
-# include "sorting/sorting.h"
+void	sa(t_stack *a)
+{
+	swap_top(a);
+}
 
-#endif
+void	sb(t_stack *b)
+{
+	swap_top(b);
+}
+
+void	ss(t_stack *a, t_stack *b)
+{
+	swap_top(a);
+	swap_top(b);
+}
+
+void	pa(t_stack *a, t_stack *b)
+{
+	int	value;
+
+	value = pop_top(b);
+	push_top(a, value);
+}
+
+void	pb(t_stack *a, t_stack *b)
+{
+	int	value;
+
+	value = pop_top(a);
+	push_top(b, value);
+}

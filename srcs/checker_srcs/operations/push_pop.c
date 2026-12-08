@@ -3,26 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   push_pop.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: motolbix <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 14:16:33 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/02 14:45:34 by motolbix         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:53:14 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-int	push_top(t_stack *s, int value)
+void	push_top(t_stack *s, int value)
 {
 	int	new_head;
 
-	if (s->capacity == s->size)
-		return (0);
 	new_head = (s->head + s->capacity - 1) % s->capacity;
 	s->data[new_head] = value;
 	s->head = new_head;
 	s->size++;
-	return (1);
 }
 
 int	pop_top(t_stack *s)

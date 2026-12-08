@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 19:29:55 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/05 16:00:07 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:42:09 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ typedef struct s_options
 {
 	int		strategy;
 	int		benchmark;
+	int		adaptive;
 }			t_options;
 
 typedef struct s_stack
@@ -59,11 +60,12 @@ typedef struct s_op
 	int		rra;
 	int		rrb;
 	int		rrr;
+	double	dis;
 }			t_op_count;
 
 void		init_stacks(t_both_stacks *stacks);
 int			error_upt(void);
 int			manager(char **argv, t_options *options, t_both_stacks *stacks,
 				t_op_count *op);
-double		calculate_disorder(int *numbers, int size);
+void		calculate_disorder(int *numbers, int size, t_op_count *op);
 #endif

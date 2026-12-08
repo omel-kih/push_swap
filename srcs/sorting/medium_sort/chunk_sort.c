@@ -6,7 +6,7 @@
 /*   By: omel-kih <omel-kih@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 09:16:39 by omel-kih          #+#    #+#             */
-/*   Updated: 2026/12/02 15:08:38 by omel-kih         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:47:04 by omel-kih         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,8 @@ void	chunk_manager(t_both_stacks *s, t_op_count *op)
 	ck.size = ft_sqrt(s->a.size) * 3;
 	ck.end = ck.size;
 	j = s->a.size;
+	if (ck.end > j)
+		ck.end = j;
 	while (ck.i < j)
 	{
 		chunk_send(s, op, &ck);
