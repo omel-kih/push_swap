@@ -1,251 +1,226 @@
-*This project has been created as part of the 42 curriculum by omel-kih, motolbix.*
+<div align="center">
+  <a href="https://github.com/omel-kih/push_swap">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=34&pause=1000&color=67B7FF&center=true&vCenter=true&width=650&height=60&lines=PUSH_SWAP;Two+stacks.+Eleven+operations.;One+sorting+challenge." alt="Animated Push_swap title" />
+  </a>
+  <br />
+  <p><strong>A sorting engine built with C, constrained operations, and algorithmic thinking.</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/language-C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="Language C" />
+    <img src="https://img.shields.io/badge/42-Network-000000?style=for-the-badge&logo=42&logoColor=white" alt="42 Network" />
+    <img src="https://img.shields.io/badge/project-push__swap-245B9A?style=for-the-badge" alt="Push_swap project" />
+    <img src="https://img.shields.io/badge/build-Makefile-6D5DFB?style=for-the-badge" alt="Makefile" />
+  </p>
+  <p>
+    <a href="#-overview">Overview</a> ·
+    <a href="#-algorithms">Algorithms</a> ·
+    <a href="#-getting-started">Getting started</a> ·
+    <a href="#-testing">Testing</a>
+  </p>
+</div>
 
-# push_swap
+---
 
-## Description
+## The idea, in motion
 
-`push_swap` is a sorting project written in C. The goal is to sort a list of unique integers using two stacks (`a` and `b`) and a limited set of operations.
+<p align="center">
+  <img src="assets/push_swap_demo.gif" alt="Animated illustration of values moving between Stack A and Stack B" width="90%" />
+</p>
 
-At the beginning, all numbers are in stack `a` and stack `b` is empty. The first number passed as an argument is the top of stack `a`. The program analyses the input and prints a sequence of operations that sorts stack `a` in ascending order, with the smallest number at the top. The operations are printed to standard output, one per line.
+<p align="center"><sub>An illustrative selection-sort trace: move values between two stacks, then rebuild the sorted result.</sub></p>
 
-The project focuses on choosing an appropriate sorting strategy, understanding algorithmic complexity, and reducing the number of operations generated.
+## 🧩 Overview
 
-## Instructions
+**push_swap** is a 42 / 1337 algorithm project: sort a list of unique integers using only two stacks (`a` and `b`) and a restricted set of operations.
+
+The challenge is not simply to produce a sorted list. It is to find a sequence of valid stack operations while keeping the number of moves under control. This project explores different strategies for different input sizes and levels of disorder.
+
+### At a glance
+
+- **Language:** C
+- **Data structure:** circular-buffer stacks
+- **Libraries:** `libft` and `ft_printf`
+- **Build system:** Makefile
+- **Strategies:** Simple, Medium, Complex and Adaptive
+- **Extra mode:** `--bench` for operation statistics
+
+## 🧠 Algorithms
+
+Each strategy approaches the same problem from a different angle.
+
+| Strategy | Flag | Main idea | Target complexity |
+|:--|:--|:--|:--:|
+| Simple | `--simple` | Selection sort: bring the minimum to the top, push it to B, then rebuild A | `O(n²)` |
+| Medium | `--medium` | Rank-based chunks: process ranges of values instead of searching the whole stack repeatedly | `O(n√n)` |
+| Complex | `--complex` | Binary LSD radix sort over normalized ranks | `O(n log n)` |
+| Adaptive | `--adaptive` | Choose a strategy according to the input's disorder | Depends on the selected strategy |
+
+### 1. Simple — selection sort
+
+The simple strategy repeatedly finds the smallest value in stack A, brings it to the top using rotations, and sends it to stack B with `pb`. Once the selection phase is complete, `pa` rebuilds A in ascending order.
+
+### 2. Medium — chunk-based sorting
+
+Instead of targeting one minimum at a time, the medium strategy divides normalized ranks into ranges (chunks). It sends values belonging to the active range to B, uses rotations to organise the pushed values, and then brings them back to A.
+
+The chunk width is based on the input size, keeping the strategy between the simple quadratic approach and the radix approach.
+
+### 3. Complex — binary radix sort
+
+Before sorting, values are represented by their relative ranks. Radix sort then examines the bits of each rank, one bit position at a time:
+
+- values with a `0` in the current bit are pushed to B;
+- values with a `1` stay in A through a rotation;
+- after one pass, values are pushed back from B to A;
+- the next bit is processed until all rank bits have been handled.
+
+Because each pass processes the stack and the number of passes grows with the number of bits, the target complexity is `O(n log n)`.
+
+### 4. Adaptive — choose the approach
+
+The adaptive mode measures how ordered the input is and chooses a suitable strategy. The goal is to avoid paying for a heavier algorithm when the input does not need it.
+
+### Strategy flow
+
+```mermaid
+flowchart TD
+    A[Input numbers] --> B[Parse and validate]
+    B --> C[Normalize values into ranks]
+    C --> D{Strategy flag}
+    D -->|--simple| E[Selection sort]
+    D -->|--medium| F[Chunk-based sort]
+    D -->|--complex| G[Binary radix sort]
+    D -->|--adaptive| H[Analyse disorder]
+    H --> E
+    H --> F
+    H --> G
+    E --> I[Print stack operations]
+    F --> I
+    G --> I
+```
+
+## 🧱 Stack design
+
+The stacks use a **circular buffer** instead of shifting every element in memory after a rotation.
+
+The stack state is described by four fields:
+
+| Field | Role |
+|:--|:--|
+| `data` | Allocated array containing the stack values |
+| `head` | Physical array position of the logical top element |
+| `size` | Number of active elements in the stack |
+| `capacity` | Total number of slots allocated in the array |
+
+This separates the logical position of an element in the stack from its physical position in the array. A rotate can therefore move the `head` rather than copying every element.
+
+The project also uses **rank normalization**: original integers are mapped to their relative sorted positions. Algorithms can then work with compact ranks (`0` to `n - 1`) instead of worrying about negative values or large gaps between input numbers.
+
+## ⚙️ Allowed operations
+
+The instruction set is intentionally small:
+
+| Operation | Meaning |
+|:--:|:--|
+| `sa` / `sb` | Swap the top two values of A / B |
+| `ss` | `sa` and `sb` together |
+| `pa` / `pb` | Push the top value from B to A / A to B |
+| `ra` / `rb` | Rotate A / B: top value moves to the bottom |
+| `rr` | `ra` and `rb` together |
+| `rra` / `rrb` | Reverse rotate A / B: bottom value moves to the top |
+| `rrr` | `rra` and `rrb` together |
+
+## 🚀 Getting started
 
 ### Requirements
 
-- A C compiler (`cc`).
-- `make`.
-- The project libraries included in the repository: `libft` and `ft_printf`.
+- A C compiler (`cc` or `gcc`)
+- `make`
+- A Unix-like environment
 
-### Compilation
+### Build
 
-Build the mandatory program:
-
-```sh
+```bash
+# Compile the project
 make
-```
 
-This creates the `push_swap` executable in the root of the repository.
-
-Build the bonus checker:
-
-```sh
-make bonus
-```
-
-This creates the `checker` executable in the root of the repository.
-
-Remove object files:
-
-```sh
+# Remove object files
 make clean
-```
 
-Remove object files, libraries and executables:
-
-```sh
+# Remove object files and the executable
 make fclean
-```
 
-Rebuild the mandatory program:
-
-```sh
+# Clean rebuild
 make re
 ```
 
-### Running push_swap
+### Run
 
-The general syntax is:
+```bash
+# Default execution
+./push_swap 4 67 3 87 23
 
-```sh
-./push_swap [strategy] [--bench] number1 number2 number3 ...
-```
-
-Available strategies:
-
-- `--simple`: force the simple strategy.
-- `--medium`: force the chunk-based medium strategy.
-- `--complex`: force the radix-based complex strategy.
-- `--adaptive`: choose a strategy according to the input disorder.
-- No strategy flag: use adaptive selection by default.
-- `--bench`: print benchmark information to standard error while keeping the operation stream on standard output.
-
-Example:
-
-```sh
+# Force a specific strategy
+./push_swap --simple 4 67 3 87 23
+./push_swap --medium 4 67 3 87 23
 ./push_swap --complex 4 67 3 87 23
+./push_swap --adaptive 4 67 3 87 23
+
+# Benchmark a strategy
+./push_swap --bench --complex 4 67 3 87 23
 ```
 
-### Checking the result
+The program prints the operations needed to sort stack A. The flags let you compare the strategies on the same input.
 
-The checker reads the initial numbers from its arguments and reads operations from standard input. A common way to use both programs is:
+## 🧪 Testing
 
-```sh
-ARG="4 67 3 87 23"
-./push_swap $ARG | ./checker $ARG
+A checker is the best way to verify correctness: it replays the generated operations and confirms whether A is sorted and B is empty at the end.
+
+```bash
+# Generate 100 random unique integers
+ARG="$(shuf -i 0-9999 -n 100 | tr '\n' ' ')"
+
+# Check the output (place your checker binary at the project root)
+./push_swap --complex $ARG | ./checker_linux $ARG
+
+# Count the generated operations
+./push_swap --complex $ARG | wc -l
 ```
 
-The checker prints `OK` when stack `a` is sorted and stack `b` is empty. It prints `KO` when the operations are valid but the final stacks do not satisfy those conditions. Invalid arguments or an invalid instruction produce `Error` on standard error.
+Try the same input with `--simple`, `--medium`, `--complex` and `--adaptive` to compare operation counts.
 
-### Benchmark example
+Useful cases to test:
 
-```sh
-ARG="4 67 3 87 23"
-./push_swap --bench $ARG > operations.txt 2> benchmark.txt
-./checker $ARG < operations.txt
-cat benchmark.txt
+- already sorted input;
+- reverse-sorted input;
+- two, three, four and five values;
+- negative values and values near the `int` limits;
+- duplicate values;
+- larger random inputs (100 and 500 values).
+
+## 📁 Project structure
+
+```text
+push_swap/
+├── srcs/       # Push_swap source code
+├── libft/      # Utility library
+├── ft_printf/  # Formatted output library
+├── Makefile
+└── README.md
 ```
 
-The operations remain in `operations.txt`; benchmark details are written to `benchmark.txt`.
+## ✨ What this project demonstrates
 
-## Stack representation and operations
+- Translating sorting ideas into a restricted instruction set.
+- Comparing algorithmic strategies through operation counts.
+- Working with circular buffers and logical versus physical positions.
+- Using rank normalization to simplify range-based and bitwise algorithms.
+- Testing edge cases and validating every generated operation sequence.
 
-Both stacks use a circular-buffer representation. Each stack stores:
+---
 
-- `data`: the allocated array.
-- `head`: the physical array position of the current top element.
-- `size`: the number of active elements in the stack.
-- `capacity`: the total number of available array slots.
-
-A logical position `i` (where `0` is the top) is found at:
-
-```c
-(head + i) % capacity
-```
-
-This lets the program move the top pointer instead of shifting all elements in the array. Push, pop and rotations can therefore be implemented with constant-time array/index updates.
-
-The allowed operations are:
-
-| Operation | Description |
-|---|---|
-| `sa` | Swap the top two elements of stack `a`. |
-| `sb` | Swap the top two elements of stack `b`. |
-| `ss` | Apply `sa` and `sb` together. |
-| `pa` | Push the top element of `b` onto `a`. |
-| `pb` | Push the top element of `a` onto `b`. |
-| `ra` | Rotate `a` upwards: its first element becomes its last. |
-| `rb` | Rotate `b` upwards: its first element becomes its last. |
-| `rr` | Apply `ra` and `rb` together. |
-| `rra` | Reverse rotate `a`: its last element becomes its first. |
-| `rrb` | Reverse rotate `b`: its last element becomes its first. |
-| `rrr` | Apply `rra` and `rrb` together. |
-
-An operation that cannot change a stack under the subject's rules must leave that stack unchanged.
-
-## Sorting strategies
-
-Before sorting, the program validates the input and converts each value to a rank from `0` to `n - 1`. Ranking preserves the original order: the smallest input value receives rank `0`, the next smallest receives rank `1`, and so on. Working with ranks makes the sorting strategies independent of the original integer range, including negative values.
-
-For very small inputs, dedicated routines handle stacks of two to five elements to avoid unnecessary operations. For larger inputs, the selected strategy is used.
-
-### 1. Simple — O(n²) Push_swap operations
-
-The simple strategy is based on minimum extraction:
-
-1. Find the position of the smallest value in stack `a`.
-2. Rotate `a` in the shorter direction (`ra` or `rra`) until that value reaches the top.
-3. Push it to stack `b` with `pb`.
-4. Repeat until one element remains in `a`.
-5. Move the elements back from `b` to `a` using `pa`.
-
-Finding and bringing an element to the top can require up to a linear number of operations. Repeating this for up to `n` elements gives an upper bound of O(n²) operations.
-
-This strategy is straightforward and provides a useful baseline for comparing the other approaches.
-
-### 2. Medium — O(n√n) Push_swap operations
-
-The medium strategy uses chunks (ranges of ranks). The chunk width is chosen proportionally to `√n` (in this implementation, approximately `3 × ceil(√n)`). This creates approximately O(√n) chunks.
-
-For each chunk:
-
-1. Look for an element in the current rank range in stack `a`.
-2. Rotate `a` in the shorter direction to bring a matching element to the top.
-3. Push it to `b`.
-4. Depending on whether its rank is in the lower or upper part of the chunk, rotate `b` to help arrange the pushed values.
-5. Continue until all elements belonging to the chunk have been sent to `b`.
-
-After all chunks have been processed, the program repeatedly finds the largest rank in `b`, rotates it to the top using the shorter direction, and pushes it back to `a` with `pa`.
-
-Let `m` be the chunk width. Since `m = Θ(√n)`, the number of chunks is `Θ(n / m) = Θ(√n)`. While sending one chunk, the search moves through the circular order of `a` to reach the next value in that rank range; choosing the shorter rotation does not cost more than moving forward to that value. Across one chunk, this gives an `O(n)` rotation bound, plus the pushes for its members. In `b`, the lower and upper parts of each rank range are kept in groups. The maximum is then brought to the top and pushed back; each group contains at most `O(m)` values, so restoring all `n` values is bounded by `O(nm)` operations. The total is therefore `O((n / m) × n + n × m) = O(n√n)` for `m = Θ(√n)`. The chunk approach is a compromise between the simple strategy and the radix-based strategy: it groups values into ranges instead of extracting one global minimum at a time.
-
-### 3. Complex — O(n log n) Push_swap operations
-
-The complex strategy is a two-stack, bitwise radix-sort adaptation.
-
-After ranking, every value is between `0` and `n - 1`. The program determines how many bits are needed to represent the largest rank (`n - 1`). This number is `ceil(log2(n))` for `n > 1`.
-
-For each bit position:
-
-1. Process the elements currently in `a` once. If the current bit is `1`, rotate the element to the bottom of `a` with `ra`; if it is `0`, push it to `b` with `pb`.
-2. When another bit pass remains, process the elements in `b` using the next bit. Depending on that bit, rotate an element in `b` with `rb` or bring it back to `a` with `pa`.
-3. On the final pass, move the remaining elements from `b` back to `a`.
-
-The number of bit passes is O(log n). During one pass, each element is processed a constant number of times across the two stacks, so the number of generated operations per pass is O(n). The total is therefore O(n log n) Push_swap operations.
-
-This strategy is suitable for larger inputs because the number of passes grows logarithmically with the number of ranks.
-
-### 4. Adaptive strategy
-
-Adaptive mode measures the disorder of the initial stack before performing any moves. Disorder is based on inversions:
-
-- Compare every pair of positions `i` and `j`, where `i < j`.
-- A pair is a mistake when the earlier value is greater than the later value.
-- Divide the number of mistakes by the total number of pairs, `n(n - 1) / 2`.
-
-The result is between `0` and `1`: `0` means the stack is already sorted, while `1` means it is in reverse order.
-
-The adaptive strategy chooses its internal method according to these thresholds:
-
-| Disorder | Selected method | Push_swap operation target |
-|---|---|---|
-| `< 0.2` | Simple | O(n²) |
-| `0.2 ≤ disorder < 0.5` | Medium | O(n√n) |
-| `≥ 0.5` | Complex | O(n log n) |
-
-The thresholds let the program use a simpler method for inputs that are already close to sorted, a chunk method for medium disorder, and radix sort for highly disordered inputs.
-
-### Complexity notes
-
-The complexity labels above refer to the number of Push_swap operations generated, as required by the subject. They should not be confused with the CPU time used by every preparatory step. In the current implementation, calculating disorder and converting the original values to ranks both use nested comparisons and take O(n²) CPU time. The two stacks and the temporary rank array require O(n) auxiliary space.
-
-## Input validation and errors
-
-The program checks that the input values are valid integers, fit in the `int` range, and contain no duplicates. Strategy flags are also checked. On invalid input, `push_swap` prints `Error` to standard error and does not print sorting operations to standard output.
-
-## Benchmark mode
-
-`--bench` reports information about the sorting run on standard error:
-
-- The initial disorder as a percentage with two decimal places.
-- The selected strategy and its complexity class.
-- The total number of Push_swap operations.
-- The count of each operation type (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`).
-
-Keeping benchmark output on standard error means the operation stream on standard output can still be piped directly into `checker`.
-
-## Team work
-
-The project was developed by two students, with shared design and implementation work.
-
-| Team member | Main areas of work |
-|---|---|
-| `omel-kih` | Argument parsing and validation, simple sorting strategy, and medium chunk-based strategy. |
-| `motolbix` | Benchmark mode and the bonus checker and disorder method. |
-| Both | Complex radix-based strategy, algorithm discussions and decisions, and the circular-buffer stack design and its implementation. |
-
-The work was discussed and integrated as a team, and both members are expected to understand and explain the complete project.
-
-## Resources
-
-- The official Push_swap project subject provided by the 42/1337 curriculum.
-- [OpenDSA — Sorting Algorithms] : An introduction to sorting algorithms and their time complexity.
-- [OpenDSA — Radix Sort] : An explanation of Radix Sort and how it works.
-- [VisuAlgo — Sorting] : Interactive visualizations of sorting algorithms.
-- [Computer Science Stack Exchange] : Discussions about algorithms, Big-O notation, and time complexity.
-- Class notes, team discussions, and practical tests performed during the project.
-
-### Use of AI
-
-AI tools were used to help us understand new concepts such as Big-O notation, time complexity, and different sorting strategies, and to support our learning throughout the project.
+<div align="center">
+  <p><strong>Built with C, curiosity, and a lot of rotations.</strong></p>
+  <sub>42 Network · 1337</sub>
+  <br />
+  <a href="https://github.com/omel-kih/push_swap">Back to repository</a>
+</div>
