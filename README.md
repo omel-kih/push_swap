@@ -151,6 +151,9 @@ make fclean
 
 # Clean rebuild
 make re
+
+# Build the checker (bonus)
+make bonus
 ```
 
 ### Run
@@ -173,20 +176,33 @@ The program prints the operations needed to sort stack A. The flags let you comp
 
 ## 🧪 Testing
 
-A checker is the best way to verify correctness: it replays the generated operations and confirms whether A is sorted and B is empty at the end.
+The repository ships with its own **checker** (`make bonus`). It reads the operations from standard input, replays them, and prints `OK` if A ends up sorted with B empty, otherwise `KO`.
 
 ```bash
+make bonus   # builds ./checker
+
 # Generate 100 random unique integers
 ARG="$(shuf -i 0-9999 -n 100 | tr '\n' ' ')"
 
-# Check the output (place your checker binary at the project root)
-./push_swap --complex $ARG | ./checker_linux $ARG
+# Verify the output of each strategy
+for s in simple medium complex adaptive; do
+  echo -n "$s: "; ./push_swap --$s $ARG | ./checker $ARG
+done
 
 # Count the generated operations
 ./push_swap --complex $ARG | wc -l
 ```
 
-Try the same input with `--simple`, `--medium`, `--complex` and `--adaptive` to compare operation counts.
+### Sample operation counts (100 random values)
+
+| Strategy | Operations |
+|:--|:--:|
+| `--simple` | ~1 360 |
+| `--medium` | ~660 |
+| `--complex` | ~910 |
+| `--adaptive` | ~670 |
+
+<sub>Measured on one random input; your numbers will vary with the input's disorder.</sub>
 
 Useful cases to test:
 
@@ -194,18 +210,24 @@ Useful cases to test:
 - reverse-sorted input;
 - two, three, four and five values;
 - negative values and values near the `int` limits;
-- duplicate values;
+- duplicate values (must print `Error`);
 - larger random inputs (100 and 500 values).
 
 ## 📁 Project structure
 
 ```text
 push_swap/
-├── srcs/       # Push_swap source code
-├── libft/      # Utility library
-├── ft_printf/  # Formatted output library
-├── Makefile
-└── README.md
+├── main.c
+├── srcs/
+│   ├── parsing/       # Argument validation, flags, disorder metric
+│   ├── operations/    # sa, pb, ra, rra ... on circular-buffer stacks
+│   ├── sorting/       # simple · medium (chunks) · complex (radix) · mini sorts
+│   ├── bench/         # --bench operation statistics
+│   └── checker_srcs/  # Bonus checker (with get_next_line)
+├── libft/             # Utility library
+├── ft_printf/         # Formatted output library
+├── assets/            # README demo
+└── makefile
 ```
 
 ## ✨ What this project demonstrates
