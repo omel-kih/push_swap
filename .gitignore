@@ -1,0 +1,11 @@
+# Build artifacts
+*.o
+*.a
+/push_swap
+/checker
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
